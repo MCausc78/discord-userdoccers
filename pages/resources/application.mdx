@@ -2224,11 +2224,25 @@ Returns the currently available social SDK releases.
 | releases       | array[[social SDK release](#social-sdk-release-object) object] | The SDK releases              |
 | latest_version | string                                                         | The latest version of the SDK |
 
+<RouteHeader method="GET" url="/social-sdk/lua-releases">
+  List Social SDK Lua Releases
+</RouteHeader>
+
+Returns the currently available social SDK releases for Lua.
+
+###### Response Body
+
+| Field          | Type                                                           | Description                   |
+| -------------- | -------------------------------------------------------------- | ----------------------------- |
+| releases       | array[[social SDK release](#social-sdk-release-object) object] | The SDK releases              |
+| latest_version | string                                                         | The latest version of the SDK |
+
 <RouteHeader method="GET" url="/social-sdk/releases/{sdk_release.version}">
   Get Social SDK Release
 </RouteHeader>
 
 Returns a [social SDK release](#social-sdk-release-object) object for the given version.
+
 
 <RouteHeader method="POST" url="/applications/{application.id}/social-sdk/enable">
   Enable Social SDK
@@ -2245,6 +2259,18 @@ Enables social SDK features for the given application, applying the [`SOCIAL_LAY
 | game_or_studio_name?   | string  | The name of the company (max 100 characters)                   |
 | game_or_studio_url?    | string  | The URL of the company (max 512 characters)                    |
 | email_updates_consent? | boolean | Whether to receive emails about the social SDK (default false) |
+
+<RouteHeader method="GET" url="/applications/{application.id}/lua-sdk-access">
+  Get Lua SDK Access Eligibility
+</RouteHeader>
+
+Returns whether the application is eligible for Lua SDK access.
+
+###### Response Body
+
+| Field    | Type    | Description                                     |
+| -------- | ------- | ----------------------------------------------- |
+| eligible | boolean | Whether the application is eligible for Lua SDK |
 
 <RouteHeader method="GET" url="/applications/{application.id}/external-identity-provider-configurations">
   List Application External Identity Provider Configurations
