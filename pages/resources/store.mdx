@@ -987,6 +987,12 @@ A collection of store listings in a unified showcase.
 | reward_states | [collectibles promotion metadata reward states](#collectibles-promotion-metadata-reward-states-structure) object | The reward states                 |
 | style?        | ?[collectibles promotion metadata style](#collectibles-promotion-metadata-style-structure) object                | The style metadata                |
 
+###### Collectibles Promotion Metadata Style Structure
+
+| Field         | Type    | Description |
+| ------------- | ------- | ----------- |
+| content_theme | unknown | Unknown     |
+
 ###### Collectibles Promotion Shared Metadata Structure
 
 | Field       | Type                                                                                                        | Description     |
@@ -1008,10 +1014,11 @@ A collection of store listings in a unified showcase.
 
 ###### Collectibles Promotion Metadata Reward States Structure
 
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| in_progress | [collectibles promotion metadata in progress reward states](#collectibles-promotion-metadata-in-progress-reward-states-structure) object | The reward state in progress |
-| earned      | [collectibles promotion metadata reward progress](#collectibles-promotion-metadata-reward-progress-structure) object                     | The earned reward progress   |
-| consumed    | [collectibles promotion metadata reward progress](#collectibles-promotion-metadata-reward-progress-structure) object                     | The consumed reward progress |
+| Field       | Type                                                                                                                                   | Description                  |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| in_progress | [collectibles promotion metadata in progress reward states](collectibles-promotion-metadata-in-progress-reward-state-structure) object | The reward state in progress |
+| earned      | [collectibles promotion metadata reward progress](#collectibles-promotion-metadata-reward-progress-structure) object                   | The earned reward progress   |
+| consumed    | [collectibles promotion metadata reward progress](#collectibles-promotion-metadata-reward-progress-structure) object                   | The consumed reward progress |
 
 ###### Collectibles Promotion Metadata Reward Progress Structure
 
@@ -1355,6 +1362,10 @@ A collection of storefront products.
 
 ^2^ Only included when fetched from the [Get Storefront Collections](#get-storefront-collections) endpoint.
 
+###### Collection Tenant Metadata Structure
+
+{/* TODO: This object is too complex to document. Needs more data */}
+
 ### Storefront Product Object
 
 An abstraction around SKUs for modern marketplace items on Discord.
@@ -1470,14 +1481,14 @@ An abstraction around SKUs for modern marketplace items on Discord.
 
 ###### Collectibles Product SKU Metadata Structure
 
-| Field                         | Type                                                                      | Description                                          |
-| ----------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------- |
-| type                          | integer                                                                   | The [type of collectible](#collectible-product-type) |
-| premium_type                  | integer                                                                   | Unknown                                              |
-| option_selector_display_value | ?string                                                                   | Unknown                                              |
-| source_type                   | integer                                                                   | Unknown                                              |
-| is_first_party                | boolean                                                                   | Unknown                                              |
-| item?                         | [collectible item](/resources/collectible#collectible-item-object) object | Unknown                                              |
+| Field                         | Type                                                                       | Description                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| type                          | integer                                                                    | The [type of collectible](/resources/collectibles#collectible-product-type) |
+| premium_type                  | integer                                                                    | Unknown                                                                     |
+| option_selector_display_value | ?string                                                                    | Unknown                                                                     |
+| source_type                   | integer                                                                    | Unknown                                                                     |
+| is_first_party                | boolean                                                                    | Unknown                                                                     |
+| item?                         | [collectible item](/resources/collectibles#collectible-item-object) object | Unknown                                                                     |
 
 ###### Product SKU Plan Feature Structure
 

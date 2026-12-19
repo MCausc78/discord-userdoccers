@@ -173,6 +173,21 @@ All options have names, and an option can either be a parameter, in which case `
 | url        | string  | URL of the file, expiring in 1 minute                | `ATTACHMENT`                                 |
 | forwarded? | boolean | Whether the attachment is from a forwarded message   | `ATTACHMENT`                                 |
 
+###### Message Content Type
+
+| Value | Name         | Description       |
+| ----- | ------------ | ----------------- |
+| 1     | MESSAGE_TEXT | Message text      |
+| 2     | MESSAGE_EDIT | Message edit      |
+| 3     | THREAD_NAME  | Thread name       |
+| 4     | FORUM_POST   | Forum post        |
+| 5     | FORUM_TOPIC  | Forum topic       |
+| 6     | ATTACHMENT   | Attachment        |
+| 12    | EMBED        | Embed             |
+| 13    | COMPONENTS   | Components        |
+| 14    | FORWARD      | Forwarded message |
+| 15    | POLL         | Poll              |
+
 ### Resolved Data Object
 
 Holds extra entities that have been resolved from IDs in an interaction or message.
@@ -393,7 +408,7 @@ If `actions` is empty, or the interaction response was not got received on Disco
 
 ###### Application Auto Moderation Action Metadata Structure
 
-Additional data used when an action is executed. Different fields are relevant based on the [action type](#automod-action-type).
+Additional data used when an action is executed. Different fields are relevant based on the [action type](#application-auto-moderation-action-type).
 
 | Field            | Type      | Description                                                                            | Action Type          |
 | ---------------- | --------- | -------------------------------------------------------------------------------------- | -------------------- |
