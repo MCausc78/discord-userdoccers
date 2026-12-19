@@ -92,6 +92,7 @@ For users with migrated accounts, default avatar URLs will be based on the user 
 | premium **(deprecated)** ^4^ | boolean                                                                  | Whether the user is subscribed to Nitro                                                                         |
 | premium_type                 | integer                                                                  | The [type of premium (Nitro) subscription](#premium-type) on a user's account                                   |
 | premium_state? ^4^           | [premium state](#premium-state-structure) object                         | The user's premium state                                                                                        |
+| store_country? ^1^           | [user store country](#user-store-country-structure) object               | The user's store country                                                                                        |
 | personal_connection_id?      | snowflake                                                                | The ID of the user's personal, non-employee user account                                                        |
 | flags ^1^                    | integer                                                                  | The [flags](#user-flags) on a user's account                                                                    |
 | public_flags?                | integer                                                                  | The public [flags](#user-flags) on a user's account                                                             |
@@ -185,6 +186,14 @@ For users with migrated accounts, default avatar URLs will be based on the user 
 | ----- | ------- | ---------------------------------------- |
 | 1     | PRIMARY | User is the primary account in the group |
 | 2     | MEMBER  | User is a member of the group            |
+
+###### User Store Country Structure
+
+| Field     | Type               | Description                                                                             |
+| --------- | ------------------ | --------------------------------------------------------------------------------------- |
+| country   | string             | The [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code |
+| is_locked | boolean            | Whether the store country is locked                                                     |
+| set_at    | ?ISO8601 timestamp | When the store country was set                                                          |
 
 ###### User Flags
 
