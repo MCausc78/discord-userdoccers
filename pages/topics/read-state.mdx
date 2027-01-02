@@ -50,9 +50,13 @@ However, certain read state updates are done automatically by Discord without fi
 #### User Read State Automations
 
 - When a [Notification Center Item Create](/gateway/gateway-events#notification-center-item-create) Gateway event is received, the `NOTIFICATION_CENTER` read state must be updated to increment `badge_count` by one.
-- When a [Relationship Add](/gateway/gateway-events#relationship-add) Gateway event is received with q`type` `INCOMING_REQUEST`, the `NOTIFICATION_CENTER` read state must be updated to increment `badge_count` by one.
+- When a [Relationship Add](/gateway/gateway-events#relationship-add) Gateway event is received with `type` `INCOMING_REQUEST`, the `NOTIFICATION_CENTER` read state must be updated to increment `badge_count` by one.
 - When a [Relationship Add](/gateway/gateway-events#relationship-add) Gateway event is received with `type` `FRIEND`, or a [Relationship Remove](/gateway/gateway-events#relationship-remove) Gateway event is received with `type` `INCOMING_REQUEST`, the `NOTIFICATION_CENTER` read state must be updated to decrement `badge_count` by one, without going below zero.
 - On mobile, message mentions can also contribute to the `NOTIFICATION_CENTER` badge. When they do, clients must use the message's ID as the latest entity for the notification center read state.
+
+#### Conjuring Project Read State Automations
+
+- When a [Conjuring Turn Settled](/gateway/gateway-events#conjuring-turn-settled) Gateway event is received, the `CONJURING_PROJECT` read state must be updated to increment `badge_count` by one.
 
 ## Management
 
@@ -136,6 +140,7 @@ The client should reset the ack token to `null` whenever it switches accounts or
 | 3     | GUILD_HOME                | Guild home feature               |
 | 4     | GUILD_ONBOARDING_QUESTION | Guild onboarding feature         |
 | 5     | MESSAGE_REQUESTS          | User message requests feature    |
+| 6     | CONJURING_PROJECT         | Conjuring project chat           |
 
 ###### Read State Flags
 
@@ -223,6 +228,18 @@ Updates a non-channel feature's read state for the current user. Fires a [User N
 | Field  | Type    | Description                                           |
 | ------ | ------- | ----------------------------------------------------- |
 | token? | ?string | The last received [ack token](#ack-tokens), or `null` |
+
+###### Response Body
+
+| Field | Type    | Description                      |
+| ----- | ------- | -------------------------------- |
+| token | ?string | The new [ack token](#ack-tokens) |
+
+<RouteHeader method="POST" url="/conjuring/projects/{conjure_project.id}/ack/{?}">
+  Acknowledge Conjure Project
+<RouteHeader>
+
+Updates a conjure project's read state for the current user. Fires a [Guild Feature Ack](/gateway/gateway-events#guild-feature-ack) Gateway event.
 
 ###### Response Body
 

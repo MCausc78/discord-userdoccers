@@ -986,6 +986,9 @@ These events directly correspond with a specific action or state change that has
 | [Channel Pins Ack](#channel-pins-ack)                                                             | Channel pins read state was updated                                                               |
 | [Channel Recipient Add](#channel-recipient-add)                                                   | User joined a group DM channel                                                                    |
 | [Channel Recipient Remove](#channel-recipient-remove)                                             | User was removed from a group DM channel                                                          |
+| [Conjuring Project Create Progress](#conjuring-project-create-progress)                           | Conjure project creation is in progress                                                           |
+| [Conjuring Project Update](#conjuring-project-update)                                             | Conjure project was updated or deleted                                                            |
+| [Conjuring Turn Settled](#conjuring-turn-settled)                                                 | Conjure turn settled                                                                              |
 | [Console Command Update](#console-command-update)                                                 | Console command was updated                                                                       |
 | [Conversation Summary Update](#conversation-summary-update)                                       | Conversation summaries were updated for a text channel                                            |
 | [Creator Monetization Restrictions Update](#creator-monetization-restrictions-update)             | Guild creator monetization restrictions were updated                                              |
@@ -1835,6 +1838,53 @@ Sent when a user is removed from a group direct message channel.
 | ---------- | -------------------------------------------------- | ------------------------ |
 | channel_id | snowflake                                          | The ID of the channel    |
 | user       | partial [user](/resources/user#user-object) object | The user who was removed |
+
+### Conjure
+
+#### Conjuring Project Create Progress
+
+Sent when conjure project creation is in progress.
+
+###### Conjuring Project Create Progress Structure
+
+| Field      | Type      | Description                                                                                             |
+| ---------- | --------- | ------------------------------------------------------------------------------------------------------- |
+| nonce?     | string    | The nonce that was sent in [Create Conjure Project](/resources/conjure#create-conjure-project) endpoint |
+| project_id | snowflake | The ID of the project                                                                                   |
+| ws_ticket  | string    | The WebSocket ticket                                                                                    |
+
+#### Conjuring Project Update
+
+Sent when a conjure project is updated or deleted.
+
+###### Conjuring Project Update Structure
+
+| Field        | Type                                                         | Description                          |
+| ------------ | ------------------------------------------------------------ | ------------------------------------ |
+| project_id   | snowflake                                                    | The ID of the project                |
+| running?     | boolean                                                      | Whether the project is running       |
+| removed?     | boolean                                                      | Whether the project has been removed |
+| updated_at?  | ISO8601 timestamp                                            | When the project was updated         |
+| project?     | [conjure project](/resources/conjure#conjure-project-object) | The updated project                  |
+
+#### Conjuring Turn Settled
+
+Sent when the conjure turn settled.
+
+###### Conjuring Turn Settled Structure
+
+| Field            | Type              | Description                                                       |
+| ---------------- | ----------------- | ----------------------------------------------------------------- |
+| project_id       | snowflake         | The ID of the project                                             |
+| guild_id?        | snowflake         | The ID of the guild                                               |
+| entity_id        | snowflake         | The ID of the entity                                              |
+| title            | string            | The title of the turn                                             |
+| body             | string            | The body of the turn                                              |
+| nonce?           | integer           | The nonce that was sent when sending message that caused the turn |
+| badge_count? ^1^ | integer           | The number of mentions the user has in the conjure project chat   |
+| updated_at?      | ISO8601 timestamp | When the turn was updated                                         |
+
+^1^ If omitted or `null`, the current value is retained.
 
 ### Consoles
 

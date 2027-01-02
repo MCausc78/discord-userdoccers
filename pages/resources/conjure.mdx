@@ -1,0 +1,355 @@
+# Conjure
+
+Conjuring is AI-powered feature that allows users to create applications, activities, [profile widgets](/resources/widgets), and more using natural language.
+
+### Conjure Project Object
+
+###### Conjure Project Structure
+
+| --------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| id                          | snowflake                                                                     | The ID of the project                                                                |
+| application_id              | snowflake                                                                     | The ID of the project application                                                    |
+| name                        | string                                                                        | The name of the project                                                              |
+| flags?                      | integer                                                                       | The [conjure project's flags](#conjure-project-flags)                                |
+| preview_application_id?     | snowflake                                                                     | The ID of the preview application                                                    |
+| install_scope?              | string                                                                        | The [conjure project install type](#conjure-project-install-type)                    |
+| running?                    | boolean                                                                       | Whether the project is running                                                       |
+| preview_supported_surfaces? | array[integer]                                                                | The supported [surface types](#conjure-project-surface-type) for the project preview |
+| supported_surfaces?         | array[integer]                                                                | The supported [surface types](#conjure-project-surface-type) for the project         |
+| owner_user_id               | snowflake                                                                     | The ID of the user who owns the project                                              |
+| guild_id?                   | snowflake                                                                     | The ID of the guild                                                                  |
+| preview_guild_id?           | snowflake                                                                     | The ID of the preview guild                                                          |
+| collaborator_role_ids?      | array[snowflake]                                                              | The IDs of guild roles that are collaborators in the project                         |
+| has_full_access? ^1^        | boolean                                                                       | Whether the user has full access to the project                                      |
+| overlay_widget?             | ?[conjure overlay widget data](#conjure-overlay-widget-data-structure) object | The overlay widget data                                                              |
+| updated_at?                 | ?ISO8601 timestamp                                                            | When the project was updated                                                         |
+| original_owner_user_id?     | snowflake                                                                     | The ID of the original owner user                                                    |
+
+^1^ Only included when fetched from the [Get Conjure Project](#get-conjure-project) endpoint.
+
+###### Conjure Overlay Widget Data Structure
+
+| Field                 | Type                                                                         | Description                         |
+| --------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |
+| game_application_ids? | array[snowflake]                                                             | The IDs of the game applications    |
+| default_size?         | [conjure overlay widget size](#conjure-overlay-widget-size-structure) object | Default size for the overlay widget |
+| min_size?             | [conjure overlay widget size](#conjure-overlay-widget-size-structure) object | Minimal size for the overlay widget |
+
+###### Conjure Overlay Widget Size Structure
+
+| Fiel   | Type    | Description          |
+| ------ | ------- | -------------------- |
+| width  | integer | Width of the widget  |
+| height | integer | Height of the widget |
+
+###### Conjure Project Flags
+
+| Value    | Name                 | Description         |
+| -------- | -------------------- | ------------------- |
+| 1 \<\< 0 | GUILD_COLLABORATION  | Guild collaboration |
+| 1 \<\< 1 | PUBLIC               | Public              |
+| 1 \<\< 2 | UNKNOWN_2            | Unknown             |
+| 1 \<\< 3 | EXTERNAL_APP         | External app        |
+| 1 \<\< 4 | UNKNOWN_4            | Unknown             |
+
+###### Conjure Project Install Type
+
+| Value | Description                                             |
+| ----- | ------------------------------------------------------- |
+| guild | The project application is installed onto guilds        |
+| user  | The project application is installed onto user accounts |
+
+###### Conjure Project Surface Type
+
+| Value | Name                 | Description          |
+| ----- | -------------------- | -------------------- |
+| 1     | APP_CHANNEL          | App channel          |
+| 2     | VOICE_CHANNEL        | Voice channel        |
+| 3     | PROFILE_WIDGET       | Profile widget       |
+| 4     | AUTOMOD              | Auto moderation      |
+| 5     | BOT                  | Bot                  |
+| 6     | APPLICATION_COMMANDS | Application commands |
+| 7     | OVERLAY              | Overlay              |
+| 8     | ACTIVITY             | Embedded activity    |
+
+### Conjure Integration Status Object
+
+###### Conjure Integration Status Structure
+
+| Field                           | Type                                              | Description                                                |
+| ------------------------------- | ------------------------------------------------- | ---------------------------------------------------------- |
+| project                         | [conjure project](#conjure-project-object) object | The project                                                |
+| bot_permissions_changed?        | boolean                                           | Whether the project bot permissions changed                |
+| integration_installed?          | boolean                                           | Whether the project integration is installed               |
+| preview_ready?                  | boolean                                           | Whether the project preview is ready                       |
+| has_activity?                   | boolean                                           | Whether the project has embedded activity                  |
+| owner_authorization_revoked?    | boolean                                           | Whether the owner authorization is revoked                 |
+| test_app_authorization_missing? | boolean                                           | Whether the test application authorization is missing      |
+| preview_app_channels?           | array[snowflake]                                  | The IDs of the preview application channels                |
+| approvable_bot_permissions?     | ?string                                           | The bitwise value of pending permissions for the bot role  |
+| pending_bot_permissions?        | ?string                                           | The bitwise value of pending permissions for the bot role  |
+| approved_bot_permissions?       | ?string                                           | The bitwise value of approved permissions for the bot role |
+| removed_bot_permissions?        | ?string                                           | The bitwise value of removed permissions for the bot role  |
+
+(Not real fields):
+| cover_image?                    | ?unknown                                          | Unknown (optionality/nullability unknown)                  |
+| preview_cover_image?            | ?unknown                                          | Unknown (optionality/nullability unknown)                  |
+
+
+## Endpoints
+
+{/* Assumption: If the project belongs to the user, the current user must be it's owner to modify them. If project belongs to the guild, the current user should be either its owner or be its collaborator by having one of roles specified in project's collaborator_role_ids */}
+
+<RouteHeader method="GET" url="/conjure/projects">
+  Get Conjure Projects
+</RouteHeader>
+
+Returns an array of [conjure project](#conjure-project-object) objects.
+
+###### Query String Params
+
+| Field               | Type             | Description                                                                                           |
+| ------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
+| supported_surfaces? | array[integer]   | The [supported surfaces](#conjure-project-surface-type) (only `PROFILE_WIDGET` and `OVERLAY` allowed) |
+| project_ids?        | array[snowflake] | The IDs of the projects to return                                                                     |
+| installed?          | boolean          | Whether to return projects that are installed                                                         |
+| guild_id?           | snowflake        | The ID of the guild whose projects to return                                                          |
+
+<RouteHeader method="GET" url="/conjure/users/@me/projects">
+  Get Conjure User Projects
+</RouteHeader>
+
+Returns an array of [conjure project](#conjure-project-object) objects for the current user.
+
+<RouteHeader method="POST" url="/conjure/projects">
+  Create Conjure Project
+</RouteHeader>
+
+Creates a conjure project.
+
+###### JSON Params
+
+| ------------------------ | --------- | ----------------------------------------------------- |
+| name?                    | string    | The name of the project (2-128 characters)            |
+| guild_id?                | snowflake | The ID of the guild to create project for             |
+| remix_source_project_id? | snowflake | The ID of the other project to remix                  |
+| remix_share_ticket?      | string    | The remix share ticket (max 256 characters)           |
+| remix_copy?              | boolean   | Whether to remix the other project                    |
+| nonce?                   | string    | The nonce (max 64 characters)                         |
+| flags?                   | integer   | The [conjure project's flags](#conjure-project-flags) |
+
+###### Response Body
+
+| Field           | Type                                                              | Description                          |
+| --------------- | ----------------------------------------------------------------- | ------------------------------------ |
+| id              | snowflake                                                         | The ID of the conjure project        |
+| ws_ticket?      | ?string                                                           | The WebSocket ticket                 |
+| remix_preview?  | ?[conjure remix preview](#conjure-remix-preview-structure) object | The remix preview                    |
+| remix_accepted? | boolean                                                           | Whether the project has been remixed |
+
+###### Conjure Remix Preview Structure
+
+| Field                | Type                                                                    | Description                                         |
+| -------------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
+| application          | partial [application](/resources/application#application-object) object | The application associated with the conjure project |
+| has_activity         | boolean                                                                 | Whether the project has embedded activity           |
+| preview_app_channels | array[snowflake]                                                        | The IDs of the preview application channels         |
+
+<RouteHeader method="GET" url="/conjure/projects/{conjure_project.id}">
+  Get Conjure Project
+</RouteHeader>
+
+Returns a conjure project for the given project ID.
+
+###### Query String Params
+
+| Field   | Type   | Description                     |
+| ------- | ------ | ------------------------------- |
+| ticket? | string | The ticket (max 256 characters) |
+
+###### Response Body
+
+| Field               | Type                                              | Description                                     |
+| ------------------- | ------------------------------------------------- | ----------------------------------------------- |
+| project             | [conjure project](#conjure-project-object) object | The project                                     |
+| share_links_enabled | boolean                                           | Whether link sharing is enabled for the project |
+
+<RouteHeader method="PATCH" url="/conjure/projects/{conjure_project.id}">
+  Modify Conjure Project
+</RouteHeader>
+
+Modifies the conjure project. Returns an updated [conjure project](#conjure-project-object) object on success.
+
+(TODO: I don't know if that has any checks or not (Cannot test))
+
+###### JSON Params
+
+| Field                     | Type      | Description                                                |
+| ------------------------- | --------- | ---------------------------------------------------------- |
+| name?                     | string    | The name of the project (2-128 characters)                 |
+| guild_id?                 | snowflake | The ID of the guild for project                            |
+| preview_guild_id?         | snowflake | The ID of the guild for project preview                    |
+| flags?                    | integer   | The [conjure project's flags](#conjure-project-flags)      |
+| description?              | string    | The description of the project (max 400 characters)        |
+| share_links_enabled?      | boolean   | Whether link sharing is enabled for the project            |
+| approved_bot_permissions? | ?string   | The bitwise value of approved permissions for the bot role |
+
+(These params dont seem to be real: icon, cover_image)
+
+<RouteHeader method="DELETE" url="/conjure/projects/{conjure_project.id}">
+  Delete Conjure Project
+</RouteHeader>
+
+Deletes the conjure project. Returns a 204 empty response on success.
+
+(TODO: I don't know if that has any checks or not (Cannot test). I'm just guessing it returns 204)
+
+<RouteHeader method="POST" url="/conjure/projects/{conjure_project.id}/unpublish">
+  Unpublish Conjure Project
+</RouteHeader>
+
+Unpublishes the conjure project. Returns a 204 empty response.
+
+{/* (I think they hit a bug, they don't pass guild_id but pass also_remove_preview_bot) */}
+{/* I also guessed that it returns 204 */}
+
+###### JSON Params
+
+| Field                    | Type      | Description                                                                |
+| ------------------------ | --------- | -------------------------------------------------------------------------- |
+| guild_id?                | snowflake | The ID of the guild to unpublish for                                       |
+| also_remove_preview_bot? | boolean   | Whether to also remove the project preview bot                             |
+| delete_channels?         | boolean   | Whether to delete application channels related to the project applications |
+
+<RouteHeader method="GET" url="/conjure/project-limit">
+  Get Conjure Project Limit
+</RouteHeader>
+
+Returns limit about how many conjure projects the current user can have.
+
+###### Response Body
+
+| Field        | Type    | Description                                 |
+| ------------ | ------- | ------------------------------------------- |
+| max_projects | integer | Number of max projects for the current user |
+
+<RouteHeader method="GET" url="/conjure/model-settings">
+  Get Conjure Model Settings
+</RouteHeader>
+
+Returns the model settings.
+
+###### Response Body
+
+| Field   | Type                                                    | Description                                                   |
+| ------- | ------------------------------------------------------- | ------------------------------------------------------------- |
+| tiers   | map[string, [model tier](#model-tier-structure) object] | A mapping of [model tier types](#model-tier-type) to the tier |
+| choices | [model choices](#model-choices-structure) object        | Available model choices                                       |
+
+###### Model Tier Structure
+
+| Field     | Type   | Description            |
+| --------- | ------ | ---------------------- |
+| model?    | string | The model for the tier |
+| thinking? | string | Unknown                |
+
+###### Model Tier Type
+
+| Value    | Description   |
+| -------- | ------------- |
+| simple   | Simple tier   |
+| balanced | Balanced tier |
+| complex  | Complex tier  |
+
+###### Model Choices Structure
+
+| Field    | Type                                    | Description                                    |
+| -------- | --------------------------------------- | ---------------------------------------------- |
+| main     | array[[model](#model-structure) object] | The main models                                |
+| thinking | array[string]                           | The available [thinking modes](#thinking-mode) |
+
+###### Model Structure
+
+| Field          | Type    | Description                                   |
+| -------------- | ------- | --------------------------------------------- |
+| id             | string  | The ID of the model                           |
+| label          | string  | The name of the model                         |
+| provider_label | string  | The provider label                            |
+| supports_fast? | boolean | Whether the model supports fast thinking mode |
+
+###### Thinking Mode
+
+| ------ | ---------- |
+| low    | Low        |
+| medium | Medium     |
+| high   | High       |
+| xhigh  | Extra high |
+| max    | Maximum    |
+
+<RouteHeader method="POST" url="/conjure/projects/{conjure_project.id}/ws-ticket">
+  Get Conjure Project WebSocket Ticket
+</RouteHeader>
+
+Returns the ticket for the WebSocket.
+
+###### Response Body
+
+| Field  | Type   | Description                       |
+| ------ | ------ | --------------------------------- |
+| ticket | string | The ticket                        |
+| url    | string | The URL to the WebSocket endpoint |
+
+<RouteHeader method="POST" url="/conjure/projects/{conjure_project.id}/remix-ticket">
+  Get Conjure Project Remix WebSocket Ticket
+</RouteHeader>
+
+Returns the ticket for the WebSocket for remixing the application.
+
+###### JSON Params
+
+| Field         | Type   | Description      |
+| ------------- | ------ | ---------------- |
+| share_ticket? | string | The share ticket |
+
+###### Response Body
+
+| Field  | Type   | Description                       |
+| ------ | ------ | --------------------------------- |
+| ticket | string | The ticket                        |
+| url    | string | The URL to the WebSocket endpoint |
+
+<RouteHeader method="POST" url="/conjure/projects/{conjure_project.id}/preview-dm">
+  Get Conjure Project Preview DM
+</RouteHeader>
+
+Creates or returns an existing [DM channel](#channel-object) object for the application associated with the conjure project. Fires a [Channel Create](/gateway/gateway-events#channel-create) Gateway event.
+
+<RouteHeader method="GET" url="/conjure/applications/{conjure_project.id}/channels">
+  Get Conjure Application Channels
+</RouteHeader>
+
+###### Response Body
+
+| Field      | Type      | Description           |
+| ---------- | --------- | --------------------- |
+| channel_id | snowflake | The ID of the channel |
+| guild_id?  | snowflake | The ID of the guild   |
+
+<RouteHeader method="DELETE" url="/conjure/projects/{conjure_project.id}/server">
+  Remove Conjure Project Guild Install
+</RouteHeader>
+
+Removes guild installations from the conjure project. Returns an [conjure integration status](#conjure-integration-status-object) object on success.
+
+<RouteHeader method="PUT" url="/conjure/projects/{conjure_project.id}/discord-mcp-access">
+  Install Conjure Project MCP Access
+</RouteHeader>
+
+Allows agents working on the conjure project to access the MCP server.
+Returns an [conjure integration status](#conjure-integration-status-object) object on success.
+
+<RouteHeader method="PUT" url="/conjure/projects/{conjure_project.id}/collaborator-install">
+  Get Conjure Project Collaborator Install Integration Status
+</RouteHeader>
+
+Returns an [conjure integration status](#conjure-integration-status-object) object for collaborators on success.
