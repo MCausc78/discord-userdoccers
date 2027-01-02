@@ -6,6 +6,7 @@ Conjuring is AI-powered feature that allows users to create applications, activi
 
 ###### Conjure Project Structure
 
+| Field                       | Type                                                                          | Description                                                                          |
 | --------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | id                          | snowflake                                                                     | The ID of the project                                                                |
 | application_id              | snowflake                                                                     | The ID of the project application                                                    |
@@ -90,11 +91,6 @@ Conjuring is AI-powered feature that allows users to create applications, activi
 | pending_bot_permissions?        | ?string                                           | The bitwise value of pending permissions for the bot role  |
 | approved_bot_permissions?       | ?string                                           | The bitwise value of approved permissions for the bot role |
 | removed_bot_permissions?        | ?string                                           | The bitwise value of removed permissions for the bot role  |
-
-(Not real fields):
-| cover_image?                    | ?unknown                                          | Unknown (optionality/nullability unknown)                  |
-| preview_cover_image?            | ?unknown                                          | Unknown (optionality/nullability unknown)                  |
-
 
 ## Endpoints
 
@@ -193,8 +189,6 @@ Modifies the conjure project. Returns an updated [conjure project](#conjure-proj
 | description?              | string    | The description of the project (max 400 characters)        |
 | share_links_enabled?      | boolean   | Whether link sharing is enabled for the project            |
 | approved_bot_permissions? | ?string   | The bitwise value of approved permissions for the bot role |
-
-(These params dont seem to be real: icon, cover_image)
 
 <RouteHeader method="DELETE" url="/conjure/projects/{conjure_project.id}">
   Delete Conjure Project
